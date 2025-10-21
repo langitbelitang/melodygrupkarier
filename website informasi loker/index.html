@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Portal Lowongan Kerja — Melody Grup</title>
+    <style>
+         :root {
+            --accent: #2563eb;
+            --accent-2: #06b6d4;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --radius: 14px;
+        }
+        
+        * {
+            box-sizing: border-box;
+            font-family: Inter, Poppins, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html,
+        body {
+            height: 100%;
+            background: linear-gradient(180deg, #fbfdff 0%, var(--bg) 100%);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.45;
+        }
+        /* Header */
+        
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid rgba(15, 23, 42, 0.04);
+            box-shadow: 0 6px 18px rgba(2, 6, 23, 0.03);
+        }
+        
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        /* RESPONSIVE LOGO - will not blow up, keeps aspect ratio */
+        
+        .logo {
+            width: clamp(44px, 6vw, 56px);
+            /* responsive size between 44px and 56px */
+            height: auto;
+            border-radius: 12px;
+            object-fit: contain;
+            flex: 0 0 auto;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.06);
+            transition: transform .18s;
+        }
+        
+        .brand .titles h1 {
+            font-size: 1.05rem;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+        
+        .brand .titles p {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin: 0;
+        }
+        
+        .header-actions {
+            margin-left: auto;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .btn-wa {
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            color: #fff;
+            border: 0;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            box-shadow: 0 8px 20px rgba(2, 6, 23, 0.08);
+            transition: transform .12s, filter .12s;
+        }
+        
+        .btn-wa:hover {
+            transform: translateY(-3px);
+            filter: brightness(.98);
+        }
+        /* Layout */
+        
+        .wrap {
+            max-width: 1200px;
+            margin: 18px auto;
+            padding: 14px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 920px) {
+            .wrap {
+                grid-template-columns: 1fr;
+                padding: 12px;
+            }
+        }
+        
+        aside {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 14px;
+            border: 1px solid rgba(2, 6, 23, 0.04);
+            box-shadow: 0 10px 30px rgba(2, 6, 23, 0.03);
+        }
+        
+        aside h3 {
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        
+        .companies {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 70vh;
+            overflow: auto;
+            padding-right: 6px;
+        }
+        
+        .company {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: transform .14s, box-shadow .14s, border-color .14s;
+        }
+        
+        .company:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 34px rgba(37, 99, 235, 0.06);
+            border-color: rgba(37, 99, 235, 0.08);
+        }
+        /* RESPONSIVE COMPANY LOGO in sidebar - prevents oversized logos */
+        
+        .c-logo {
+            width: clamp(40px, 6vw, 48px);
+            /* fluid but limited */
+            height: auto;
+            border-radius: 50%;
+            object-fit: contain;
+            flex: 0 0 auto;
+        }
+        
+        .c-info .name {
+            font-weight: 700;
+        }
+        
+        .c-info .sub {
+            font-size: 0.86rem;
+            color: var(--muted);
+        }
+        
+        main .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 16px;
+            border: 1px solid rgba(2, 6, 23, 0.04);
+            box-shadow: 0 12px 36px rgba(2, 6, 23, 0.04);
+        }
+        
+        h2 {
+            color: var(--accent);
+            margin: 0 0 6px;
+        }
+        
+        p.lead {
+            color: var(--muted);
+            margin: 0;
+        }
+        /* Jobs Grid */
+        
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+        }
+        
+        @media (max-width: 700px) {
+            .jobs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .job-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), var(--card));
+            border-radius: 12px;
+            border: 1px solid rgba(2, 6, 23, 0.03);
+            padding: 14px;
+            cursor: pointer;
+            transition: transform .18s, box-shadow .18s;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            /* subtle default shadow */
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-height: 88px;
+            transform-origin: center center;
+        }
+        /* Hover shadow stronger to indicate clickability */
+        
+        .job-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 32px rgba(37, 99, 235, 0.18);
+        }
+        
+        .job-card h4 {
+            margin: 0;
+            font-size: 1.02rem;
+            color: var(--accent);
+        }
+        
+        .job-card .meta {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        /* Detail */
+        
+        .detail-wrap {
+            margin-top: 14px;
+        }
+        
+        .detail-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 16px;
+            border: 1px solid rgba(2, 6, 23, 0.04);
+            box-shadow: 0 14px 40px rgba(2, 6, 23, 0.05);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity .28s ease, transform .28s ease;
+        }
+        
+        .detail-card.show {
+            opacity: 1;
+            transform: none;
+        }
+        
+        .section-title {
+            color: var(--accent);
+            font-weight: 700;
+            margin: 8px 0;
+        }
+        
+        ul {
+            margin-left: 18px;
+            margin-top: 6px;
+        }
+        
+        .back {
+            background: #eff6ff;
+            border: 0;
+            color: var(--accent);
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+        
+        .wa-btn {
+            background: linear-gradient(90deg, var(--accent-2), var(--accent));
+            color: #fff;
+            border: 0;
+            padding: 12px;
+            border-radius: 10px;
+            width: 100%;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: transform .12s;
+        }
+        
+        .wa-btn:hover {
+            transform: translateY(-4px);
+        }
+        
+        .muted {
+            color: var(--muted);
+        }
+        
+        .fade {
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity .28s ease, transform .28s ease;
+        }
+        
+        .fade.show {
+            opacity: 1;
+            transform: none;
+        }
+        /* Ensure all images (logo/company) keep aspect ratio and don't blow up */
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        /* Accessibility focus outlines */
+        
+        .company:focus,
+        .job-card:focus,
+        button:focus {
+            outline: 3px solid rgba(37, 99, 235, 0.12);
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="brand">
+            <!-- header logo (responsive, will not be too big) -->
+            <img src="melody.png" alt="Melody Grup" class="logo" onerror="this.src='melody.png'">
+            <div class="titles">
+                <h1>Melody Grup</h1>
+                <p>Portal Informasi Penerimaan Karyawan</p>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <button class="btn-wa" id="quickWA">Hubungi via WhatsApp</button>
+        </div>
+    </header>
+
+    <div class="wrap">
+        <aside>
+            <h3>Pilih Perusahaan</h3>
+            <div class="companies" id="companies"></div>
+        </aside>
+
+        <main>
+            <section id="intro" class="card">
+                <h2>Selamat datang</h2>
+                <p class="lead">Pilih perusahaan di panel kiri untuk melihat lowongan yang tersedia. Klik posisi untuk melihat detail lengkap. Tombol WhatsApp akan membuka chat dengan pesan siap pakai.</p>
+            </section>
+
+            <div id="jobsPanel"></div>
+            <div id="detailPanel" class="detail-wrap"></div>
+        </main>
+    </div>
+
+    <footer style="text-align:center;color:var(--muted);padding:18px 0">© <span id="year"></span> Melody Grup</footer>
+
+    <script>
+        // nomor WA pusat
+        const waNumber = '6287823935101';
+
+        // data perusahaan + lowongan (mengikuti data yang sudah kamu kirim)
+        const companies = [{
+            id: 'melody',
+            name: 'Melody Grup (Pusat)',
+            sub: 'Holding Company',
+            logo: 'melody.png',
+            jobs: [{
+                id: 'hrd',
+                title: 'HRD',
+                lokasi: 'Buay Madang Timur, BK 3',
+                deskripsi: ['Mengelola proses rekrutmen & seleksi karyawan', 'Menyiapkan program pelatihan dan pengembangan', 'Mengatur administrasi HR (absensi, cuti, tunjangan)'],
+                kualifikasi: ['Pendidikan minimal S1 (semua jurusan)', 'Menguasai MS Office', 'Pengalaman minimal 1 tahun di bidang HR'],
+                syarat: ['Surat lamaran, CV, pas foto 3x4', 'Fotokopi KTP/KK/ijazah/transkrip', 'SKCK & surat keterangan sehat']
+            }]
+        }, {
+            id: 'balkom',
+            name: 'PT. Putra Balkom Jaya',
+            sub: 'Distribusi & Logistik',
+            logo: 'pbj.jpeg',
+            jobs: [{
+                id: 'sopir',
+                title: 'Sopir Semen',
+                lokasi: 'Baturaja',
+                deskripsi: ['Mengantar muatan sesuai rute dengan aman', 'Melakukan pemeriksaan kendaraan & koordinasi armada'],
+                kualifikasi: ['Pria, usia 25–35 tahun', 'Pendidikan minimal SMA/SMK', 'SIM BI/BII Umum aktif & pengalaman 2+ tahun'],
+                syarat: ['Surat lamaran, CV, pas foto', 'Fotokopi SIM, KTP, KK, ijazah, SKCK, surat sehat']
+            }, {
+                id: 'kepalagudang',
+                title: 'Kepala Gudang',
+                lokasi: 'Baturaja & Lampung',
+                deskripsi: ['Menyusun prosedur operasional gudang', 'Memantau stok & menyusun laporan inventaris'],
+                kualifikasi: ['Minimal D3, menguasai MS Office', 'Pengalaman minimal 1 tahun'],
+                syarat: ['Surat lamaran, CV, dokumen identitas, SKCK']
+            }]
+        }, {
+            id: 'balsri',
+            name: 'PT. Balsri Lengis Perkasa',
+            sub: 'Transportasi Energi',
+            logo: 'balsrilengis.png',
+            jobs: [{
+                id: 'pengawassopir',
+                title: 'Pengawas Mobil Tangki',
+                lokasi: 'Jakarta Utara, Plumpang',
+                deskripsi: [
+                    'Mengatur jadwal operasional armada dan rute pengiriman',
+                    'Memantau perilaku pengemudi dan kepatuhan terhadap aturan',
+                    'Memantau konsumsi bahan bakar dan efisiensi',
+                    'Melakukan perawatan rutin armada',
+                    'Mengelola persediaan suku cadang',
+                    'Memastikan perlengkapan keselamatan armada',
+                    'Memastikan kepatuhan terhadap standar keselamatan',
+                    'Membuat laporan aktivitas armada',
+                    'Inspeksi dan pengawasan langsung lapangan',
+                    'Mengidentifikasi potensi masalah operasional',
+                    'Mengambil tindakan korektif',
+                    'Berkoordinasi dengan pihak terkait',
+                    'Melaporkan rekomendasi perbaikan'
+                ],
+                kualifikasi: ['Laki-laki', 'Pendidikan minimal SMA/SMK sederajat', 'Pengalaman minimal 1 tahun', 'Sehat, bebas narkoba, tidak buta warna', 'Jujur dan disiplin', 'Mampu bekerja team & individu'],
+                syarat: ['Surat Lamaran kerja ditujukan untuk HRD PT. Balsri Lengis Perkasa', 'CV', 'Pas Foto ukuran 3x4', 'Fotokopi KK, KTP, Ijazah, Transkrip Nilai', 'SKCK', 'Surat Keterangan Sehat', 'Surat Pengalaman Kerja', 'Sertifikat Pendukung Lainnya']
+            }, {
+                id: 'sopirb',
+                title: 'AMT / Sopir Mobil Tangki',
+                lokasi: 'Siap ditempatkan di mana saja (Baturaja, Lampung, Bangka Belitung, Jakarta, Bandung)',
+                deskripsi: [
+                    'Mampu mengoperasikan truk tangki BBM dengan aman dan efisien',
+                    'Mengisi BBM ke dalam tangki dan mengantarkan ke lokasi tujuan sesuai jadwal',
+                    'Mematuhi prosedur keselamatan kerja dan penggunaan APD',
+                    'Mencatat dan melaporkan kegiatan pengiriman (waktu, volume, kondisi kendaraan)',
+                    'Berkomunikasi dengan tim operasional untuk kelancaran pengiriman',
+                    'Menjaga kondisi fisik dan stamina selama jam kerja panjang'
+                ],
+                kualifikasi: [
+                    'Laki-laki (Usia Min 25th Max 35th)',
+                    'Pendidikan minimal SMA/SMK sederajat',
+                    'Memiliki BII Umum (yang masih aktif)',
+                    'Pengalaman minimal 2 tahun',
+                    'Sehat, bebas narkoba, tidak buta warna',
+                    'Sertakan hasil Medical Check Up dari RS',
+                    'Jujur, disiplin, loyal',
+                    'Vaksin',
+                    'Mampu bekerja team & individu',
+                    'Mampu bekerja dibawah tekanan',
+                    'Memiliki komunikasi yang baik'
+                ],
+                syarat: [
+                    'Surat Lamaran kerja ditujukan untuk HRD PT. Balsri Lengis Perkasa',
+                    'CV',
+                    'Pas foto ukuran 3x4',
+                    'Fotokopi BII Umum (aktif)',
+                    'Fotokopi KK, KTP, Ijazah, Transkrip Nilai',
+                    'SKCK (aktif)',
+                    'Surat Keterangan Sehat (aktif)',
+                    'Surat Medical Check Up (aktif)',
+                    'Vaksin Booster',
+                    'Surat Pengalaman Kerja',
+                    'Sertifikat pendukung lainnya'
+                ]
+            }, {
+                id: 'managerbalsri',
+                title: 'Manager',
+                lokasi: 'Belitang',
+                deskripsi: [
+                    'Mengembangkan rencana strategis perusahaan',
+                    'Memimpin dan mengembangkan tim',
+                    'Membuat keputusan yang efektif',
+                    'Mengelola sumber daya perusahaan',
+                    'Mengawasi dan evaluasi kinerja tim',
+                    'Mengkomunikasikan visi perusahaan',
+                    'Mengidentifikasi peluang bisnis baru',
+                    'Mengelola risiko perusahaan'
+                ],
+                kualifikasi: ['Laki-laki', 'S1 semua jurusan', 'Mampu operasikan komputer', 'Pengalaman minimal 1 tahun', 'Sehat & bebas narkoba', 'Jujur & disiplin'],
+                syarat: ['Surat Lamaran kerja ditujukan untuk HRD PT. Cahaya Bumi Musi', 'CV', 'Pas Foto 3x4', 'Fotokopi KK, KTP, Ijazah', 'SKCK', 'Surat Keterangan Sehat', 'Surat Pengalaman Kerja', 'Sertifikat Pendukung Lainnya']
+            }]
+        }, {
+            id: 'cahaya',
+            name: 'PT. Cahaya Bumi Musi',
+            sub: 'Pertanian & Perkebunan',
+            logo: 'cahayabumimusi.png',
+            jobs: [{
+                id: 'adminlap',
+                title: 'Admin Lapangan Kebun',
+                lokasi: 'Siap ditempatkan di mana saja (Seberuk, Mesuji, Lengkiti)',
+                deskripsi: ['Mengawasi kegiatan lapangan kebun', 'Mengelola data panen & membuat laporan lapangan'],
+                kualifikasi: ['Pria, minimal S1', 'Menguasai MS Office', 'Pengalaman minimal 1 tahun'],
+                syarat: ['Surat lamaran, CV, dokumen identitas, SKCK']
+            }, {
+                id: 'tukangk',
+                title: 'Admin Kebun Mesuji',
+                lokasi: 'Mesuji, Lampung',
+                deskripsi: [
+                    'Mengelola operasional kebun',
+                    'Mengontrol penggunaan sumber daya',
+                    'Mengawasi perawatan tanaman',
+                    'Mengatur jadwal perawatan kebun',
+                    'Mengelola anggaran kebun',
+                    'Mengelola data dan informasi kebun',
+                    'Koordinasi dengan tim lain',
+                    'Identifikasi masalah dan solusi',
+                    'Membuat laporan kegiatan'
+                ],
+                kualifikasi: ['Laki-laki', 'S1 semua jurusan', 'Mampu operasikan komputer', 'Pengalaman minimal 1 tahun', 'Sehat & bebas narkoba'],
+                syarat: ['Surat Lamaran kerja ditujukan untuk HRD PT. Cahaya Bumi Musi', 'CV', 'Pas Foto 3x4', 'Fotokopi KK, KTP, Ijazah', 'SKCK', 'Surat Keterangan Sehat', 'Surat Pengalaman Kerja', 'Sertifikat Pendukung Lainnya']
+            }, {
+                id: 'managerr',
+                title: 'Manager',
+                lokasi: 'Buay Madang Timur, BK 3',
+                deskripsi: [
+                    'Mengembangkan rencana strategis untuk perusahaan',
+                    'Memimpin & memotivasi tim',
+                    'Membuat keputusan untuk perusahaan',
+                    'Mengelola sumber daya keuangan & manusia',
+                    'Mengawasi kinerja tim',
+                    'Mengkomunikasikan visi & misi perusahaan',
+                    'Mengidentifikasi peluang bisnis',
+                    'Mengelola risiko perusahaan'
+                ],
+                kualifikasi: ['Laki-laki', 'S1 semua jurusan', 'Mampu operasikan komputer', 'Pengalaman minimal 1 tahun'],
+                syarat: ['Surat Lamaran kerja ditujukan untuk HRD PT. Cahaya Bumi Musi', 'CV', 'Pas Foto 3x4', 'Fotokopi KK, KTP, Ijazah', 'SKCK', 'Surat Keterangan Sehat', 'Surat Pengalaman Kerja', 'Sertifikat Pendukung Lainnya']
+            }, {
+                id: 'supirgas',
+                title: 'Supir Gas',
+                lokasi: 'OKU Timur',
+                deskripsi: [
+                    'Mampu mengoperasikan mobil dengan aman',
+                    'Mengirimkan gas sesuai jadwal dan rute',
+                    'Menjaga keamanan muatan selama perjalanan',
+                    'Memeriksa kondisi mobil secara berkala',
+                    'Berkoordinasi dengan tim terkait',
+                    'Mematuhi aturan lalu lintas dan keselamatan',
+                    'Melakukan perawatan kecil pada mobil',
+                    'Pengecekan kendaraan dan muatan',
+                    'Ikut proses bongkar muat tabung gas'
+                ],
+                kualifikasi: [
+                    'Laki-laki (Usia Min 25th Max 35th )',
+                    'SMA/SMK sederajat',
+                    'Memiliki SIM BI Umum',
+                    'Pengalaman minimal 2 tahun',
+                    'Sehat & bebas narkoba',
+                    'Sertakan Medical Check Up',
+                    'Jujur, disiplin dan loyalitas',
+                    'Vaksin',
+                    'Mampu bekerja team & individu',
+                    'Mampu bekerja dibawah tekanan',
+                    'Komunikasi yang baik'
+                ],
+                syarat: ['Surat Lamaran kerja ditujukan untuk HRD PT. Cahaya Bumi Musi', 'CV', 'Pas Foto 3x4', 'Fotokopi KK, KTP, Ijazah', 'SKCK', 'Surat Keterangan Sehat', 'Surat Pengalaman Kerja', 'Sertifikat Pendukung Lainnya']
+            }, {
+                id: 'pengurusmobil',
+                title: 'Pengurus Mobil Pribadi',
+                lokasi: 'Buay Madang Timur, BK 3',
+                deskripsi: [
+                    'Mengantar jemput Bapak/Ibu/Karyawan dengan selamat dan tepat waktu.',
+                    'Membersihkan kendaraan pribadi dan melakukan perawatan rutin.',
+                    'Merencanakan rute perjalanan yang efisien.',
+                    'Memastikan kenyamanan dan keselamatan penumpang.',
+                    'Menjaga kerahasiaan informasi penumpang.',
+                    'Membantu pekerjaan lain di luar mengemudi bila diperlukan.'
+                ],
+                kualifikasi: ['Laki-laki', 'SMA/SMK sederajat', 'Memiliki SIM A', 'Pengalaman minimal 1 tahun', 'Sehat & bebas narkoba', 'Jujur & disiplin'],
+                syarat: ['Surat Lamaran kerja ditujukan untuk HRD PT. Cahaya Bumi Musi', 'CV', 'Pas Foto 3x4', 'Fotokopi SIM A', 'Fotokopi KK, KTP, Ijazah', 'SKCK', 'Surat Keterangan Sehat', 'Surat Pengalaman Kerja', 'Sertifikat Pendukung Lainnya']
+            }, {
+                id: 'tukangkebun',
+                title: 'Tukang Kebun',
+                lokasi: 'Buay Madang Timur, BK 3',
+                deskripsi: [
+                    'Menanam, menyiram, dan merawat tanaman hias, rumput, serta pohon.',
+                    'Memangkas dan merapikan tanaman.',
+                    'Membersihkan daun gugur, sampah, dan gulma.',
+                    'Melakukan pemupukan dan penyemprotan hama.',
+                    'Menjaga kebersihan area taman.',
+                    'Membantu pembuangan sampah taman.',
+                    'Merawat peralatan berkebun.',
+                    'Melaksanakan tugas tambahan sesuai arahan atasan.'
+                ],
+                kualifikasi: ['Pendidikan minimal SMP/SMA sederajat', 'Sehat jasmani & rohani', 'Rajin, teliti, bertanggung jawab', 'Pengalaman di bidang taman menjadi nilai tambah'],
+                syarat: ['Surat Lamaran kerja ditujukan untuk HRD PT. Cahaya Bumi Musi', 'CV', 'Pas Foto 3x4', 'Fotokopi KK, KTP, Ijazah', 'SKCK', 'Surat Keterangan Sehat', 'Sertifikat Pendukung Lainnya']
+            }]
+        }, {
+            id: 'gelgel',
+            name: 'PT. Gel Gel Putra Energi',
+            sub: 'Energi',
+            logo: 'gelgelputra.png',
+            jobs: [{
+                id: 'admin',
+                title: 'Admin',
+                lokasi: 'Belitang',
+                deskripsi: ['Menerima dan mendistribusikan surat menyurat', 'Mengelola korespondensi kantor', 'Mengatur jadwal pertemuan', 'Mengarsipkan dokumen perusahaan', 'Memasukkan data ke sistem', 'Membuat & memelihara database', 'Menyiapkan laporan data'],
+                kualifikasi: ['L/P', 'S1 semua jurusan', 'Mampu Ms Word/Excel/PowerPoint', 'Pengalaman minimal 1 tahun', 'Sehat & bebas narkoba'],
+                syarat: ['Surat Lamaran kerja ditujukan untuk HRD PT. Gel-gel Putra Energi', 'CV', 'Pas Foto 3x4', 'Fotokopi KK, KTP, Ijazah', 'SKCK', 'Surat Keterangan Sehat', 'Surat Pengalaman Kerja', 'Sertifikat Pendukung Lainnya']
+            }, {
+                id: 'supervisor',
+                title: 'Supervisor',
+                lokasi: 'Belitang',
+                deskripsi: ['Mengembangkan rencana strategis', 'Memimpin tim', 'Membuat keputusan efektif', 'Mengelola sumber daya', 'Mengawasi kinerja', 'Mengkomunikasikan visi & misi', 'Identifikasi peluang bisnis', 'Mengelola risiko'],
+                kualifikasi: ['Laki-laki', 'S1 semua jurusan', 'Mampu komputer', 'Pengalaman minimal 1 tahun', 'Sehat & bebas narkoba'],
+                syarat: ['Surat Lamaran kerja ditujukan untuk HRD PT. Gel-gel Putra Energi', 'CV', 'Pas Foto 3x4', 'Fotokopi KK, KTP, Ijazah', 'SKCK', 'Surat Keterangan Sehat', 'Surat Pengalaman Kerja', 'Sertifikat Pendukung Lainnya']
+            }]
+        }, {
+            id: 'mesuji',
+            name: 'PT. Mesuji Jaya Raya Energi',
+            sub: 'Energi',
+            logo: 'mesujijayaraya.png',
+            jobs: [{
+                id: 'adminlampung',
+                title: 'Admin',
+                lokasi: 'Lampung',
+                deskripsi: ['Menerima dan mendistribusikan surat menyurat', 'Mengelola korespondensi kantor', 'Mengatur jadwal pertemuan', 'Mengarsipkan dokumen perusahaan', 'Memasukkan data ke sistem', 'Membuat & memelihara database', 'Menyiapkan laporan data'],
+                kualifikasi: ['L/P', 'S1 semua jurusan', 'Mampu Ms Word/Excel/PowerPoint', 'Pengalaman minimal 1 tahun', 'Sehat & bebas narkoba'],
+                syarat: ['Surat Lamaran kerja ditujukan untuk HRD PT. Mesuji Jaya Raya Energi', 'CV', 'Pas Foto 3x4', 'Fotokopi KK, KTP, Ijazah', 'SKCK', 'Surat Keterangan Sehat', 'Surat Pengalaman Kerja', 'Sertifikat Pendukung Lainnya']
+            }]
+        }];
+
+        // DOM refs
+        const companiesEl = document.getElementById('companies');
+        const jobsPanel = document.getElementById('jobsPanel');
+        const detailPanel = document.getElementById('detailPanel');
+        const intro = document.getElementById('intro');
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // render sidebar companies
+        function renderCompanies() {
+            companiesEl.innerHTML = companies.map(c => `
+        <div class="company" data-id="${c.id}" tabindex="0">
+          <img class="c-logo" src="${c.logo}" alt="${c.name}" onerror="this.src='melody.png'">
+          <div class="c-info">
+            <div class="name">${c.name}</div>
+            <div class="sub">${c.sub}</div>
+          </div>
+        </div>
+      `).join('');
+
+            // attach click/focus handlers
+            document.querySelectorAll('.company').forEach(el => {
+                el.addEventListener('click', () => showJobs(el.getAttribute('data-id')));
+                el.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') showJobs(el.getAttribute('data-id'));
+                });
+            });
+        }
+
+        // show jobs for a company
+        function showJobs(id) {
+            const comp = companies.find(x => x.id === id);
+            if (!comp) return;
+            intro.style.display = 'none';
+            detailPanel.innerHTML = '';
+            let html = `<div class="card fade"><button class="back" onclick="backHome()">← Kembali</button><h2>Lowongan — ${comp.name}</h2><p class="lead">Pilih posisi untuk melihat detail jobdesk, kualifikasi, dan syarat. Klik WA untuk menghubungi.</p><div class="jobs-grid">`;
+
+            comp.jobs.forEach(j => {
+                html += `<div class="job-card" data-job="${j.id}" tabindex="0">
+            <h4>${j.title}</h4>
+            <div class="meta">📍 Penempatan: ${j.lokasi}</div>
+          </div>`;
+            });
+
+            html += `</div></div>`;
+            jobsPanel.innerHTML = html;
+
+            // animation + bind events
+            requestAnimationFrame(() => {
+                const card = jobsPanel.querySelector('.fade');
+                if (card) card.classList.add('show');
+                jobsPanel.querySelectorAll('.job-card').forEach(el => {
+                    el.addEventListener('click', () => showDetail(comp.id, el.getAttribute('data-job')));
+                    el.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') showDetail(comp.id, el.getAttribute('data-job'));
+                    });
+                });
+                // small scroll into view
+                setTimeout(() => jobsPanel.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                }), 90);
+            });
+        }
+
+        // show detail
+        function showDetail(companyId, jobId) {
+            const comp = companies.find(x => x.id === companyId);
+            if (!comp) return;
+            const job = comp.jobs.find(j => j.id === jobId);
+            if (!job) return;
+
+            let html = `<div class="detail-card fade"><button class="back" onclick="showJobs('${companyId}')">← Kembali</button>
+        <h2>${job.title}</h2>
+        <p class="muted" style="margin-top:8px"><strong>Perusahaan:</strong> ${comp.name} • <strong>📍 Penempatan:</strong> ${job.lokasi}</p>
+
+        <div class="section">
+          <div class="section-title">Jobdesk</div>
+          <ul>${job.deskripsi.map(d => `<li>${d}</li>`).join('')}</ul>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Kualifikasi</div>
+          <ul>${job.kualifikasi.map(k => `<li>${k}</li>`).join('')}</ul>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Syarat</div>
+          <ul>${job.syarat.map(s => `<li>${s}</li>`).join('')}</ul>
+        </div>
+
+        <div style="margin-top:14px">
+          <button class="wa-btn" onclick="contactWA('${comp.name}','${job.title}')">Lamar via WhatsApp</button>
+        </div>
+      </div>`;
+
+      detailPanel.innerHTML = html;
+
+      // animate in
+      requestAnimationFrame(() => {
+        const c = detailPanel.querySelector('.fade');
+        if (c) c.classList.add('show');
+        setTimeout(() => detailPanel.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        }), 90);
+      });
+    }
+
+    // back to home
+    function backHome() {
+      jobsPanel.innerHTML = '';
+      detailPanel.innerHTML = '';
+      intro.style.display = 'block';
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    // contact via WA
+    function contactWA(company, posisi) {
+      const text = `Halo ${company}, saya tertarik melamar posisi ${posisi}. Mohon informasi lebih lanjut mengenai persyaratan dan tata cara pendaftaran.`;
+      const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+    }
+
+    // quick WA header button
+    document.getElementById('quickWA').addEventListener('click', () => {
+      const text = `Halo Melody Grup, saya ingin menanyakan lowongan pekerjaan dan tata cara lamaran.`;
+      window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`, '_blank');
+    });
+
+    // init
+    renderCompanies();
+    </script>
+</body>
+
+</html>
